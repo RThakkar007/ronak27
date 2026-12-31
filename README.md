@@ -9,7 +9,8 @@ authentication, and payment configuration are verified.
 
 - The public site does not show sample services, addresses, prices, providers,
   reviews, bookings, or tracking data.
-- Booking and payment endpoints return `503 Service Unavailable`.
+- The server-side booking and payment endpoints return `503 Service Unavailable`
+  on Next.js hosts.
 - `.env.example` contains placeholders only; these variables are not consumed
   by the current storefront.
 - The Supabase migration creates an empty schema and does not seed or delete
@@ -36,7 +37,20 @@ npm start
 
 ## Deployment
 
-The project is configured for Vercel (`vercel.json`). Connect the intended
-GitHub repository and deploy from its configured production branch. Do not
-enable real bookings by adding environment variables: booking, payment, and
-tracking flows are not implemented or enabled in this release.
+The project is configured for Vercel (`vercel.json`) and GitHub Pages. Pushing
+to `main` runs `.github/workflows/deploy-pages.yml` and publishes the static
+holding page at `https://rthakkar007.github.io/ronak27/`.
+
+In the repository, open **Settings → Pages** and set the build/deployment
+source to **GitHub Actions** if it is not already selected. The workflow needs
+GitHub Actions enabled and Pages deployment permission.
+
+GitHub Pages serves static files only. The workflow omits the disabled booking
+and payment POST API handlers from its static artifact; it does not enable or
+simulate either flow. The source endpoints remain in the repository for the
+Next.js/Vercel server build. The statically exported health endpoint reports
+`bookingsEnabled: false`. The public holding page continues to say that
+bookings are unavailable.
+
+Do not enable real bookings by adding environment variables: booking, payment,
+and tracking flows are not implemented or enabled in this release.
